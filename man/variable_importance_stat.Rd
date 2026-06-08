@@ -4,7 +4,7 @@
 \alias{variable_importance_stat}
 \title{Compute Variable Importance for Stationary VAR}
 \usage{
-variable_importance_stat(fit, cond_var, target_var, horizon)
+variable_importance_stat(fit, cond_var, target_var, horizon, package = "FKF")
 }
 \arguments{
 \item{fit}{An object of class \code{varest} (from \pkg{vars}) or \code{bvar} (from \pkg{BVAR})}
@@ -14,6 +14,11 @@ variable_importance_stat(fit, cond_var, target_var, horizon)
 \item{target_var}{Column index of the target variable being forecasted}
 
 \item{horizon}{Forecast horizon (number of future periods)}
+
+\item{package}{A character string indicating which backend to use
+(\code{"FKF"} or \code{"KFAS"}). Defaults to \code{"FKF"}.
+The \code{"KFAS"} backend can be useful when the forecast error
+variance matrix is singular or near-singular.}
 }
 \value{
 A list containing two data frames:
@@ -23,10 +28,12 @@ A list containing two data frames:
 }
 }
 \description{
-Computes the relative importance of each variable in a conditional forecast
-from a stationary VAR model. Supports both classical VAR models (from the
+Computes ex-ante variable importance measures for conditional forecasting in a stationary VAR. Variable importance
+quantifies the contribution of a variable to the forecast, taking into account both historical observations
+and future conditioning constraints. Marginal variable importance quantifies the contribution of
+future conditioning constraints relative to the total forecast weight of each variable. Supports both classical VAR models (from the
 \pkg{vars} package) and Bayesian VAR models (from the \pkg{BVAR} package) for which
-the computation is performed at the median of the parameter distribution.
+the computation is performed at the median of the posterior distribution.
 }
 \examples{
 library(cforecast)
